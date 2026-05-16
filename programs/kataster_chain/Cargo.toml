@@ -1,0 +1,20 @@
+[package]
+name = "kataster_chain"
+version = "0.1.0"
+description = "Kataster on Chain — escrow listings for Metaplex Core deeds with USDC settlement"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "kataster_chain"
+
+[features]
+cpi = ["no-entrypoint"]
+default = []
+no-entrypoint = []
+idl-build = []
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.31.1", features = ["associated_token", "token"] }
+mpl-core = { version = "0.12.0", features = ["anchor"] }
